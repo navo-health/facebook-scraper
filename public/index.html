@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Group Aggregator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>FB Group Aggregator</h1>
+      <div class="header-actions">
+        <span id="status-indicator" class="status-dot offline" title="Disconnected"></span>
+        <button id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="icon-sun">&#9788;</span>
+          <span class="icon-moon">&#9790;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="filter-bar" class="filter-bar">
+      <button class="filter-pill active" data-group="all">All</button>
+    </div>
+
+    <div id="scrape-control" class="scrape-control">
+      <label for="scrape-limit">Posts per group:</label>
+      <input type="number" id="scrape-limit" min="5" max="100" value="20" step="5">
+      <button id="scrape-apply">Apply</button>
+    </div>
+
+    <div id="feed" class="feed"></div>
+
+    <div id="empty-state" class="empty-state">
+      <p>No posts yet. Make sure the scraper is running and connected to Chrome.</p>
+    </div>
+  </main>
+
+  <!-- Lightbox overlay -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" aria-label="Previous">&lsaquo;</button>
+    <img class="lightbox-img" src="" alt="Full size image">
+    <button class="lightbox-next" aria-label="Next">&rsaquo;</button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
